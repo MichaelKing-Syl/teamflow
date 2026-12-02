@@ -1,0 +1,16 @@
+const bcrypt = require("bcrypt");
+
+const SALT_ROUNDS = 12;
+
+const hashPassword = async (password) => {
+  return bcrypt.hash(password, SALT_ROUNDS);
+};
+
+const verifyPassword = async (password, hashedPassword) => {
+  return bcrypt.compare(password, hashedPassword);
+};
+
+module.exports = {
+  hashPassword,
+  verifyPassword,
+};
