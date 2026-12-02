@@ -1,5 +1,6 @@
 import { Link, Routes, Route } from 'react-router'
 
+import ProtectedRoute from './components/auth/ProtectedRoute.jsx'
 import AppLayout from './components/layout/AppLayout.jsx'
 import StatCard from './components/ui/StatCard.jsx'
 import Board from './components/tasks/Board.jsx'
@@ -77,29 +78,33 @@ function PlaceholderPage({ title }) {
 function App() {
   return (
     <Routes>
+      {/* Public routes */}
       <Route path="/" element={<Home />} />
-
-      {/* Authentication routes - outside AppLayout */}
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
 
-      {/* Main application routes */}
-      <Route element={<AppLayout />}>
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route
-          path="/projects"
-          element={<PlaceholderPage title="Projects" />}
-        />
-        <Route path="/tasks" element={<PlaceholderPage title="My Tasks" />} />
-        <Route path="/team" element={<PlaceholderPage title="Team" />} />
-        <Route
-          path="/settings"
-          element={<PlaceholderPage title="Settings" />}
-        />
+      {/* Protected routes */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route
+            path="/projects"
+            element={<PlaceholderPage title="Projects" />}
+          />
+          <Route
+            path="/tasks"
+            element={<PlaceholderPage title="My Tasks" />}
+          />
+          <Route path="/team" element={<PlaceholderPage title="Team" />} />
+          <Route
+            path="/settings"
+            element={<PlaceholderPage title="Settings" />}
+          />
+        </Route>
       </Route>
     </Routes>
-  );
+  )
 }
 
-export default App;
+export default App
 
