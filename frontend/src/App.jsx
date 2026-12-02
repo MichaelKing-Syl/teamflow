@@ -1,30 +1,26 @@
-import { Link, Routes, Route } from 'react-router'
+import { Navigate, Routes, Route } from 'react-router'
 
+import { useAuth } from './context/useAuth'
 import ProtectedRoute from './components/auth/ProtectedRoute.jsx'
 import AppLayout from './components/layout/AppLayout.jsx'
+import LoadingSpinner from './components/ui/LoadingSpinner.jsx'
 import StatCard from './components/ui/StatCard.jsx'
 import Board from './components/tasks/Board.jsx'
 import Register from './pages/Register.jsx'
 import Login from './pages/login.jsx'
 
-function Home() {
+function HomeRedirect() {
+  const { isAuthenticated, isLoading } = useAuth()
+
+  if (isLoading) {
+    return <LoadingSpinner message="Checking authentication..." />
+  }
+
   return (
-    <main className="min-h-screen bg-slate-50 p-8">
-      <h1 className="text-3xl font-bold text-slate-900">
-        Welcome to Teamflow
-      </h1>
-
-      <p className="mt-3 text-slate-600">
-        Track your projects here.
-      </p>
-
-      <Link
-        to="/dashboard"
-        className="mt-6 inline-block rounded-lg bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700"
-      >
-        Open Dashboard
-      </Link>
-    </main>
+    <Navigate
+      to={isAuthenticated ? '/dashboard' : '/login'}
+      replace
+    />
   )
 }
 
@@ -78,8 +74,10 @@ function PlaceholderPage({ title }) {
 function App() {
   return (
     <Routes>
+      {/* Default route */}
+      <Route path="/" element={<HomeRedirect />} />
+
       {/* Public routes */}
-      <Route path="/" element={<Home />} />
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
 
@@ -107,4 +105,3 @@ function App() {
 }
 
 export default App
-
