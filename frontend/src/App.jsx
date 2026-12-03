@@ -1,4 +1,5 @@
-import { Link, Routes, Route } from 'react-router'
+
+import { Navigate, Routes, Route } from 'react-router'
 
 import ProtectedRoute from './components/auth/ProtectedRoute.jsx'
 import AppLayout from './components/layout/AppLayout.jsx'
@@ -6,27 +7,6 @@ import StatCard from './components/ui/StatCard.jsx'
 import Board from './components/tasks/Board.jsx'
 import Register from './pages/Register.jsx'
 import Login from './pages/login.jsx'
-
-function Home() {
-  return (
-    <main className="min-h-screen bg-slate-50 p-8">
-      <h1 className="text-3xl font-bold text-slate-900">
-        Welcome to Teamflow
-      </h1>
-
-      <p className="mt-3 text-slate-600">
-        Track your projects here.
-      </p>
-
-      <Link
-        to="/dashboard"
-        className="mt-6 inline-block rounded-lg bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700"
-      >
-        Open Dashboard
-      </Link>
-    </main>
-  )
-}
 
 function Dashboard() {
   return (
@@ -78,8 +58,10 @@ function PlaceholderPage({ title }) {
 function App() {
   return (
     <Routes>
+      {/* Redirect homepage to login */}
+      <Route path="/" element={<Navigate to="/login" replace />} />
+
       {/* Public routes */}
-      <Route path="/" element={<Home />} />
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
 
@@ -107,4 +89,3 @@ function App() {
 }
 
 export default App
-
