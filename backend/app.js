@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const cookieParser = require("cookie-parser");
 
 const healthRoutes = require("./routes/health.routes");
 const notFoundMiddleware = require("./middleware/not-found.middleware");
@@ -9,6 +10,9 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+// Parse cookies before authentication middleware runs.
+app.use(cookieParser());
 
 // API routes
 app.use("/api/health", healthRoutes);
