@@ -1,3 +1,4 @@
+const authRoutes = require("./routes/auth.routes");
 const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
@@ -16,6 +17,7 @@ app.use(cookieParser());
 
 // API routes
 app.use("/api/health", healthRoutes);
+app.use("/api/auth", authRoutes);
 
 // Handle unknown routes
 app.use(notFoundMiddleware);
